@@ -3,202 +3,365 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Girls Fitness | Tienda de Ropa Deportiva</title>
-    <meta name="description" content="Encuentra las mejores faldas, shorts y enterizos deportivos. ¡Despierta tu poder, entrena con estilo con Girls Fitness!">
+    <title>Girls Fitness | Premium Activewear</title>
+    <meta name="description" content="Ropa deportiva premium diseñada para moverte con confianza. Fuerza, estilo y comodidad en cada entrenamiento.">
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <!-- Font Awesome for icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Navegación -->
-    <header class="navbar">
-        <div class="logo">Girls <span>Fitness</span></div>
-        <nav class="nav-links">
-            <a href="#inicio">Inicio</a>
-            <a href="#faldas">Faldas</a>
-            <a href="#shorts">Shorts</a>
-            <a href="#enterizos">Enterizos</a>
-            <a href="#contacto">Contacto</a>
-        </nav>
-        <div class="cart-icon" id="cart-icon">
-            <i class="fas fa-shopping-cart"></i>
-            <span class="cart-count" id="cart-count">0</span>
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#hero">GIRLS FITNESS</a>
+            </div>
+            <nav class="nav-links">
+                <a href="#categorias">Colecciones</a>
+                <a href="#bestsellers">Best Sellers</a>
+                <a href="#new-drop">New Drop</a>
+                <a href="#brand-story">Nuestra Historia</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" class="icon-btn"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-btn"><i class="far fa-user"></i></a>
+                <div class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
     </header>
 
-    <!-- Carrito Lateral (Drawer) -->
+    <!-- Sidebar Cart -->
+    <div class="cart-overlay" id="cart-overlay"></div>
     <div class="cart-drawer" id="cart-drawer">
         <div class="cart-header">
-            <h2>Tu Carrito</h2>
-            <button class="close-cart" id="close-cart">&times;</button>
+            <h2>Your Bag</h2>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
         </div>
         <div class="cart-items" id="cart-items">
-            <!-- Los items del carrito se generarán aquí con JS -->
+            <!-- Items go here -->
         </div>
         <div class="cart-footer">
-            <div class="cart-total">Total: $<span id="total-price">0.00</span></div>
-            <button class="checkout-btn">Proceder al Pago</button>
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="total-price">$0.00</span>
+            </div>
+            <p class="shipping-msg">Shipping & taxes calculated at checkout</p>
+            <button class="checkout-btn">Checkout</button>
+            <button class="continue-btn" id="continue-shopping">Continue Shopping</button>
         </div>
     </div>
-    <div class="cart-overlay" id="cart-overlay"></div>
 
     <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <h1>¡Despierta tu poder,<br>entrena con estilo!</h1>
-            <p>Descubre nuestra nueva colección de ropa deportiva diseñada para resaltar tu belleza y brindarte máxima comodidad en cada movimiento.</p>
-            <a href="#faldas" class="btn-primary">Ver Colección</a>
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="images/hero_premium_1778558453860.png" alt="Mujer entrenando" class="hero-img parallax">
+            <div class="hero-overlay"></div>
         </div>
-        <div class="hero-image-container">
-            <img src="images/hero_fitness_model_1778556869879.png" alt="Mujer fitness entrenando" class="hero-img">
-            <div class="hero-blob"></div>
-        </div>
-    </section>
-
-    <!-- Sección Faldas -->
-    <section id="faldas" class="category-section">
-        <div class="section-title">
-            <h2>Faldas Deportivas</h2>
-            <p>Libertad y frescura para tus rutinas de cardio o tenis.</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/pink_sports_skirt_1778556882544.png" alt="Falda Rosa Pastel" class="product-img">
-                    <div class="product-hover-info">
-                        <span>Ideal para tenis y running. Tela transpirable.</span>
-                    </div>
-                </div>
-                <div class="product-info">
-                    <h3>Falda Energy Rosa Pastel</h3>
-                    <p class="price">$35.00</p>
-                    <button class="btn-add-cart" data-id="1" data-name="Falda Energy Rosa Pastel" data-price="35.00" data-img="images/pink_sports_skirt_1778556882544.png">
-                        Agregar al carrito
-                    </button>
-                </div>
-            </div>
-            <!-- Duplicado para ilustración -->
-            <div class="product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/pink_sports_skirt_1778556882544.png" alt="Falda Rosa Pastel" class="product-img" style="filter: hue-rotate(90deg);">
-                    <div class="product-hover-info">
-                        <span>Short interior incorporado.</span>
-                    </div>
-                </div>
-                <div class="product-info">
-                    <h3>Falda Motion Verde</h3>
-                    <p class="price">$35.00</p>
-                    <button class="btn-add-cart" data-id="2" data-name="Falda Motion Verde" data-price="35.00" data-img="images/pink_sports_skirt_1778556882544.png">
-                        Agregar al carrito
-                    </button>
-                </div>
+        <div class="hero-content fade-up">
+            <h1>Entrena fuerte.<br>Luce imparable.</h1>
+            <p>Diseñada para moverte con confianza. Ropa deportiva que se ajusta a tu ritmo, combinando estilo editorial y máxima funcionalidad.</p>
+            <div class="hero-buttons">
+                <a href="#bestsellers" class="btn btn-primary glow-effect">Comprar Ahora</a>
+                <a href="#categorias" class="btn btn-secondary">Ver Colección</a>
             </div>
         </div>
     </section>
 
-    <!-- Sección Shorts -->
-    <section id="shorts" class="category-section bg-light-pink">
-        <div class="section-title">
-            <h2>Shorts de Entrenamiento</h2>
-            <p>Comodidad absoluta sin perder el estilo.</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/yellow_sports_shorts_1778556899513.png" alt="Short Amarillo" class="product-img">
-                    <div class="product-hover-info">
-                        <span>Secado rápido y cintura alta.</span>
+    <!-- Categories Section -->
+    <section id="categorias" class="categories section-padding">
+        <div class="container fade-up">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="images/leggings_sage_1778558469896.png" alt="Leggings">
+                    </div>
+                    <div class="category-info">
+                        <h3>Leggings</h3>
+                        <a href="#" class="shop-link">Shop Now <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="product-info">
-                    <h3>Short Dynamic Amarillo</h3>
-                    <p class="price">$28.00</p>
-                    <button class="btn-add-cart" data-id="3" data-name="Short Dynamic Amarillo" data-price="28.00" data-img="images/yellow_sports_shorts_1778556899513.png">
-                        Agregar al carrito
-                    </button>
-                </div>
-            </div>
-            <div class="product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/yellow_sports_shorts_1778556899513.png" alt="Short Amarillo" class="product-img" style="filter: grayscale(100%) brightness(50%);">
-                    <div class="product-hover-info">
-                        <span>Perfecto para levantamiento de pesas.</span>
+                <div class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="images/bra_nude_1778558484158.png" alt="Sports Bras">
+                    </div>
+                    <div class="category-info">
+                        <h3>Sports Bras</h3>
+                        <a href="#" class="shop-link">Shop Now <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="product-info">
-                    <h3>Short Core Negro</h3>
-                    <p class="price">$28.00</p>
-                    <button class="btn-add-cart" data-id="4" data-name="Short Core Negro" data-price="28.00" data-img="images/yellow_sports_shorts_1778556899513.png">
-                        Agregar al carrito
-                    </button>
+                <div class="category-card">
+                    <div class="category-img-wrap">
+                        <img src="images/set_charcoal_1778558496444.png" alt="Sets">
+                    </div>
+                    <div class="category-info">
+                        <h3>Matching Sets</h3>
+                        <a href="#" class="shop-link">Shop Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Enterizos -->
-    <section id="enterizos" class="category-section">
-        <div class="section-title">
-            <h2>Enterizos (Bodysuits)</h2>
-            <p>Soporte completo y silueta estilizada en una sola pieza.</p>
-        </div>
-        <div class="product-grid">
-            <div class="product-card">
-                <div class="product-img-wrapper">
-                    <img src="images/pink_sports_bodysuit_1778556911067.png" alt="Enterizo Rosa" class="product-img">
-                    <div class="product-hover-info">
-                        <span>Soporte medio, espalda descubierta cruzada.</span>
+    <!-- Best Sellers -->
+    <section id="bestsellers" class="bestsellers section-padding bg-light">
+        <div class="container fade-up">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Best Seller</div>
+                    <div class="product-image">
+                        <img src="images/leggings_sage_1778558469896.png" alt="Sculpt Legging">
+                        <button class="add-to-cart-btn" data-id="p1" data-name="Sculpt Legging Sage" data-price="98.00" data-img="images/leggings_sage_1778558469896.png">Add to Bag</button>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(128)</span>
+                        </div>
+                        <h3 class="product-title">Sculpt Seamless Legging</h3>
+                        <p class="product-price">$98.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #9eb29a;"></span>
+                            <span class="color-swatch" style="background-color: #222222;"></span>
+                        </div>
                     </div>
                 </div>
-                <div class="product-info">
-                    <h3>Enterizo Flow Rosa Pastel</h3>
-                    <p class="price">$55.00</p>
-                    <button class="btn-add-cart" data-id="5" data-name="Enterizo Flow Rosa Pastel" data-price="55.00" data-img="images/pink_sports_bodysuit_1778556911067.png">
-                        Agregar al carrito
-                    </button>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge hot">Hot</div>
+                    <div class="product-image">
+                        <img src="images/bra_nude_1778558484158.png" alt="Aura Bra">
+                        <button class="add-to-cart-btn" data-id="p2" data-name="Aura Sports Bra Blush" data-price="58.00" data-img="images/bra_nude_1778558484158.png">Add to Bag</button>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>(84)</span>
+                        </div>
+                        <h3 class="product-title">Aura Support Bra</h3>
+                        <p class="product-price">$58.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #f4e9e6;"></span>
+                            <span class="color-swatch" style="background-color: #ffffff; border: 1px solid #ddd;"></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/set_charcoal_1778558496444.png" alt="Elevate Set">
+                        <button class="add-to-cart-btn" data-id="p3" data-name="Elevate Set Charcoal" data-price="145.00" data-img="images/set_charcoal_1778558496444.png">Add to Bag</button>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>(210)</span>
+                        </div>
+                        <h3 class="product-title">Elevate Complete Set</h3>
+                        <p class="product-price">$145.00</p>
+                        <div class="product-colors">
+                            <span class="color-swatch" style="background-color: #222222;"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Sección Contacto -->
-    <section id="contacto" class="contact-section">
-        <div class="contact-container">
-            <div class="contact-info">
-                <h2>¿Necesitas ayuda para elegir?</h2>
-                <p>Nuestros expertos en moda deportiva están listos para asesorarte y ayudarte a encontrar el outfit perfecto.</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-tiktok"></i></a>
-                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+    <!-- New Collection / Power Sculpt -->
+    <section id="new-drop" class="new-drop section-padding">
+        <div class="container fade-up">
+            <div class="new-drop-content">
+                <div class="new-drop-text">
+                    <span class="pre-title">Limited Drop</span>
+                    <h2>Power Sculpt Collection</h2>
+                    <p>No es solo ropa deportiva. Es tu energía diaria. Descubre nuestra nueva colección diseñada para abrazar tus curvas y potenciar tu rendimiento con tejidos compresivos de última generación.</p>
+                    <a href="#bestsellers" class="btn btn-dark">Shop The Drop</a>
+                </div>
+                <div class="new-drop-image">
+                    <img src="images/set_charcoal_1778558496444.png" alt="Power Sculpt Collection" class="parallax">
                 </div>
             </div>
-            <div class="contact-form-wrapper">
-                <form id="contact-form" class="contact-form">
-                    <div class="form-group">
-                        <input type="text" id="name" placeholder="Tu Nombre" required>
+        </div>
+    </section>
+
+    <!-- Why Girls Fitness -->
+    <section class="benefits section-padding bg-light">
+        <div class="container fade-up">
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <i class="fas fa-feather-alt"></i>
+                    <h4>Second Skin Feel</h4>
+                    <p>Tejidos ultra suaves que se mueven contigo.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                    <h4>Body Sculpting</h4>
+                    <p>Diseños estratégicos que moldean y realzan.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-wind"></i>
+                    <h4>Breathable</h4>
+                    <p>Control de humedad para entrenamientos intensos.</p>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-box"></i>
+                    <h4>Fast Shipping</h4>
+                    <p>Envíos rápidos y devoluciones sin costo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story / Lifestyle -->
+    <section id="brand-story" class="brand-story">
+        <div class="story-image">
+            <img src="images/hero_premium_1778558453860.png" alt="Lifestyle" class="parallax">
+        </div>
+        <div class="story-content fade-up">
+            <h2>Hecha para mujeres que no se detienen.</h2>
+            <p>En Girls Fitness creemos que el estilo y el rendimiento van de la mano. Creamos prendas activas premium que te acompañan desde tu primera clase de pilates hasta tu café de la tarde.</p>
+            <a href="#" class="link-underline">Read Our Story</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding bg-light">
+        <div class="container fade-up">
+            <h2 class="section-title">Loved by You</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <div class="form-group">
-                        <input type="email" id="email" placeholder="Tu Correo" required>
+                    <p class="review-text">"La mejor calidad que he probado. Los leggings Sculpt no se bajan nunca durante mis entrenamientos de HIIT. ¡Totalmente obsesionada!"</p>
+                    <div class="reviewer">
+                        <div class="avatar">V</div>
+                        <div class="reviewer-info">
+                            <h4>Valeria S.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <textarea id="message" rows="4" placeholder="¿En qué te podemos ayudar?" required></textarea>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
-                    <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                    <p class="review-text">"El soporte del Aura Bra es increíble y el color blush es hermoso. Lo uso tanto para el gimnasio como para salir el fin de semana."</p>
+                    <div class="reviewer">
+                        <div class="avatar">C</div>
+                        <div class="reviewer-info">
+                            <h4>Camila M.</h4>
+                            <span>Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram / Community -->
+    <section class="community section-padding">
+        <div class="container fade-up">
+            <div class="community-header">
+                <h2>Join the Movement</h2>
+                <p>@girlsfitness #MoveStrong</p>
+            </div>
+            <div class="ig-grid">
+                <img src="images/leggings_sage_1778558469896.png" alt="IG Post 1">
+                <img src="images/hero_premium_1778558453860.png" alt="IG Post 2">
+                <img src="images/bra_nude_1778558484158.png" alt="IG Post 3">
+                <img src="images/set_charcoal_1778558496444.png" alt="IG Post 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter section-padding">
+        <div class="container fade-up">
+            <div class="newsletter-inner">
+                <h2>10% Off Your First Order</h2>
+                <p>Únete a nuestra lista VIP y sé la primera en conocer nuevos lanzamientos y ofertas exclusivas.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-dark">Subscribe</button>
                 </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Girls Fitness. Todos los derechos reservados.</p>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <h3>GIRLS FITNESS</h3>
+                    <p>Fuerza, estilo y comodidad en cada entrenamiento. Premium activewear for the modern woman.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Leggings</a></li>
+                        <li><a href="#">Sports Bras</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Girls Fitness. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 </html>
