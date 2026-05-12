@@ -3,123 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Belleza y Mas y Mas - Tienda de Maquillaje</title>
-    <meta name="description" content="Tu destino favorito para maquillaje premium. Tonos cálidos, elegancia y calidad en Belleza y Mas y Mas.">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <title>Girls Fitness | Tienda de Ropa Deportiva</title>
+    <meta name="description" content="Encuentra las mejores faldas, shorts y enterizos deportivos. ¡Despierta tu poder, entrena con estilo con Girls Fitness!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">Belleza y Mas y Mas</div>
-        <ul class="nav-links">
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#categorias">Categorías</a></li>
-            <li><a href="#destacados">Destacados</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
-        <div class="burger">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
-        </div>
-    </nav>
 
-    <header id="inicio" class="hero">
-        <div class="hero-content">
-            <h1>Descubre Tu Resplandor Interior</h1>
-            <p>Explora nuestra colección premium de maquillaje diseñada para resaltar tu belleza natural con tonos cálidos y elegantes.</p>
-            <a href="#categorias" class="cta-button">Ver Colección</a>
-        </div>
-        <div class="hero-image-container">
-            <img src="assets/makeup_hero_blue_1778556045488.png" alt="Premium Makeup Collection" class="hero-image">
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="logo">Girls <span>Fitness</span></div>
+        <nav class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#faldas">Faldas</a>
+            <a href="#shorts">Shorts</a>
+            <a href="#enterizos">Enterizos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
         </div>
     </header>
 
-    <section id="categorias" class="sections-container">
-        <h2 class="section-title">Explora por Categorías</h2>
-        <div class="categories-grid">
-            <div class="category-card" data-category="rostro">
-                <div class="card-overlay"></div>
-                <h3>Rostro</h3>
-                <p>Bases, correctores y rubores</p>
+    <!-- Carrito Lateral (Drawer) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se generarán aquí con JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: $<span id="total-price">0.00</span></div>
+            <button class="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>¡Despierta tu poder,<br>entrena con estilo!</h1>
+            <p>Descubre nuestra nueva colección de ropa deportiva diseñada para resaltar tu belleza y brindarte máxima comodidad en cada movimiento.</p>
+            <a href="#faldas" class="btn-primary">Ver Colección</a>
+        </div>
+        <div class="hero-image-container">
+            <img src="images/hero_fitness_model_1778556869879.png" alt="Mujer fitness entrenando" class="hero-img">
+            <div class="hero-blob"></div>
+        </div>
+    </section>
+
+    <!-- Sección Faldas -->
+    <section id="faldas" class="category-section">
+        <div class="section-title">
+            <h2>Faldas Deportivas</h2>
+            <p>Libertad y frescura para tus rutinas de cardio o tenis.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/pink_sports_skirt_1778556882544.png" alt="Falda Rosa Pastel" class="product-img">
+                    <div class="product-hover-info">
+                        <span>Ideal para tenis y running. Tela transpirable.</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Falda Energy Rosa Pastel</h3>
+                    <p class="price">$35.00</p>
+                    <button class="btn-add-cart" data-id="1" data-name="Falda Energy Rosa Pastel" data-price="35.00" data-img="images/pink_sports_skirt_1778556882544.png">
+                        Agregar al carrito
+                    </button>
+                </div>
             </div>
-            <div class="category-card has-bg" style="background-image: url('assets/makeup_eyes_blue_1778556075538.png')" data-category="ojos">
-                <div class="card-overlay"></div>
-                <h3>Ojos</h3>
-                <p>Sombras, delineadores y máscaras</p>
-            </div>
-            <div class="category-card has-bg" style="background-image: url('assets/makeup_lips_blue_1778556104940.png')" data-category="labios">
-                <div class="card-overlay"></div>
-                <h3>Labios</h3>
-                <p>Labiales, brillos y delineadores</p>
+            <!-- Duplicado para ilustración -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/pink_sports_skirt_1778556882544.png" alt="Falda Rosa Pastel" class="product-img" style="filter: hue-rotate(90deg);">
+                    <div class="product-hover-info">
+                        <span>Short interior incorporado.</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Falda Motion Verde</h3>
+                    <p class="price">$35.00</p>
+                    <button class="btn-add-cart" data-id="2" data-name="Falda Motion Verde" data-price="35.00" data-img="images/pink_sports_skirt_1778556882544.png">
+                        Agregar al carrito
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="destacados" class="sections-container featured-section">
-        <h2 class="section-title">Productos Destacados</h2>
-        <div class="products-carousel">
-            <div class="product-item">
-                <div class="product-image-wrapper">
-                    <img src="assets/makeup_lips_blue_1778556104940.png" alt="Labial Rosa Elegante">
+    <!-- Sección Shorts -->
+    <section id="shorts" class="category-section bg-light-pink">
+        <div class="section-title">
+            <h2>Shorts de Entrenamiento</h2>
+            <p>Comodidad absoluta sin perder el estilo.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/yellow_sports_shorts_1778556899513.png" alt="Short Amarillo" class="product-img">
+                    <div class="product-hover-info">
+                        <span>Secado rápido y cintura alta.</span>
+                    </div>
                 </div>
-                <h4>Labial Velvet Rose</h4>
-                <p class="price">$24.00</p>
-                <button class="add-to-cart">Añadir al Carrito</button>
+                <div class="product-info">
+                    <h3>Short Dynamic Amarillo</h3>
+                    <p class="price">$28.00</p>
+                    <button class="btn-add-cart" data-id="3" data-name="Short Dynamic Amarillo" data-price="28.00" data-img="images/yellow_sports_shorts_1778556899513.png">
+                        Agregar al carrito
+                    </button>
+                </div>
             </div>
-            <div class="product-item">
-                <div class="product-image-wrapper">
-                    <img src="assets/makeup_eyes_blue_1778556075538.png" alt="Paleta de Sombras">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/yellow_sports_shorts_1778556899513.png" alt="Short Amarillo" class="product-img" style="filter: grayscale(100%) brightness(50%);">
+                    <div class="product-hover-info">
+                        <span>Perfecto para levantamiento de pesas.</span>
+                    </div>
                 </div>
-                <h4>Paleta Sunset Glow</h4>
-                <p class="price">$45.00</p>
-                <button class="add-to-cart">Añadir al Carrito</button>
-            </div>
-            <div class="product-item">
-                <div class="product-image-wrapper">
-                    <img src="assets/makeup_hero_blue_1778556045488.png" alt="Kit de Maquillaje">
+                <div class="product-info">
+                    <h3>Short Core Negro</h3>
+                    <p class="price">$28.00</p>
+                    <button class="btn-add-cart" data-id="4" data-name="Short Core Negro" data-price="28.00" data-img="images/yellow_sports_shorts_1778556899513.png">
+                        Agregar al carrito
+                    </button>
                 </div>
-                <h4>Kit Belleza Total</h4>
-                <p class="price">$89.00</p>
-                <button class="add-to-cart">Añadir al Carrito</button>
             </div>
         </div>
     </section>
 
-    <section class="banner-promo">
-        <div class="promo-text">
-            <h2>Brilla con Confianza</h2>
-            <p>Únete a nuestro boletín y obtén un 15% de descuento en tu primera compra.</p>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Tu correo electrónico" required>
-                <button type="submit">Suscribirme</button>
-            </form>
+    <!-- Sección Enterizos -->
+    <section id="enterizos" class="category-section">
+        <div class="section-title">
+            <h2>Enterizos (Bodysuits)</h2>
+            <p>Soporte completo y silueta estilizada en una sola pieza.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/pink_sports_bodysuit_1778556911067.png" alt="Enterizo Rosa" class="product-img">
+                    <div class="product-hover-info">
+                        <span>Soporte medio, espalda descubierta cruzada.</span>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Enterizo Flow Rosa Pastel</h3>
+                    <p class="price">$55.00</p>
+                    <button class="btn-add-cart" data-id="5" data-name="Enterizo Flow Rosa Pastel" data-price="55.00" data-img="images/pink_sports_bodysuit_1778556911067.png">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer id="contacto">
-        <div class="footer-content">
-            <div class="footer-brand">
-                <h3>Belleza y Mas y Mas</h3>
-                <p>Tu tienda de confianza para realzar tu belleza.</p>
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>¿Necesitas ayuda para elegir?</h2>
+                <p>Nuestros expertos en moda deportiva están listos para asesorarte y ayudarte a encontrar el outfit perfecto.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
             </div>
-            <div class="footer-links">
-                <h4>Enlaces Rápidos</h4>
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#categorias">Categorías</a></li>
-                    <li><a href="#destacados">Destacados</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h4>Contacto</h4>
-                <p>Email: hola@bellezaymasymas.com</p>
-                <p>Tel: +1 234 567 890</p>
+            <div class="contact-form-wrapper">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Tu Nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Tu Correo" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="4" placeholder="¿En qué te podemos ayudar?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                </form>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Belleza y Mas y Mas. Todos los derechos reservados.</p>
-        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Girls Fitness. Todos los derechos reservados.</p>
     </footer>
 
     <script src="script.js"></script>
